@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  app:
+    build: .
+    command: python examples/with_prometheus.py
+    environment:
+      GUARDIAN_AUDIT_PATH: /data/guardian_audit.jsonl
+      GUARDIAN_METRICS_HOST: 0.0.0.0
+      GUARDIAN_METRICS_PORT: 9464
+    volumes:
+      - guardian_data:/data
+    ports:
+      - "9464:9464"
+    depends_on:
+      - redis
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=8501
+    environment:
+      GUARDIAN_AUDIT_PATH: /data/guardian_audit.jsonl
+    volumes:
+      - guardian_data:/data
+    ports:
+      - "8501:8501"
+    depends_on:
+      - app
+
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - app
+
+volumes:
+  guardian_data:

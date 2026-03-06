@@ -1,0 +1,38 @@
+Guardian Agent - Run Instructions (Recommended)
+
+Project root:
+/Users/sairammaruri/Documents/New git projects/Guardian Agent Framework
+
+Quick start (best path):
+1) make venv
+2) source .venv/bin/activate
+3) make setup-all
+4) make run-basic
+
+Useful commands:
+- make help                # list all commands
+- make run-config          # config-driven run (YAML/JSON)
+- make run-auth            # escalation authorization demo
+- make run-prom            # app with /metrics endpoint
+- make run-dashboard       # streamlit dashboard
+- make test                # pytest
+- make ci-local            # lint + typecheck + tests + build + twine check
+
+Docker stack:
+- make docker-up
+- make docker-down
+
+Docker endpoints:
+- metrics:    http://localhost:9464/metrics
+- dashboard:  http://localhost:8501
+- prometheus: http://localhost:9090
+
+Manual install path (if you do not use make):
+1) python -m venv .venv
+2) source .venv/bin/activate
+3) pip install -e '.[all]'
+4) PYTHONPATH=src python examples/basic_usage.py
+
+Note: The quotes around '.[all]' are required in zsh.
+      Without them, zsh interprets .[all] as a glob pattern and
+      the install will fail with "zsh: no matches found: .[all]".

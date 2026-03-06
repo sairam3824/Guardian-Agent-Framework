@@ -1,0 +1,439 @@
+Metadata-Version: 2.4
+Name: guardian-agent
+Version: 0.1.0
+Summary: The missing safety layer for production AI agents.
+Author: Guardian Agent Contributors
+License: Apache License
+        Version 2.0, January 2004
+        http://www.apache.org/licenses/
+        
+        TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+        
+        1. Definitions.
+        
+        "License" shall mean the terms and conditions for use, reproduction,
+        and distribution as defined by Sections 1 through 9 of this document.
+        
+        "Licensor" shall mean the copyright owner or entity authorized by
+        the copyright owner that is granting the License.
+        
+        "Legal Entity" shall mean the union of the acting entity and all
+        other entities that control, are controlled by, or are under common
+        control with that entity. For the purposes of this definition,
+        "control" means (i) the power, direct or indirect, to cause the
+        direction or management of such entity, whether by contract or
+        otherwise, or (ii) ownership of fifty percent (50%) or more of the
+        outstanding shares, or (iii) beneficial ownership of such entity.
+        
+        "You" (or "Your") shall mean an individual or Legal Entity
+        exercising permissions granted by this License.
+        
+        "Source" form shall mean the preferred form for making modifications,
+        including but not limited to software source code, documentation
+        source, and configuration files.
+        
+        "Object" form shall mean any form resulting from mechanical
+        transformation or translation of a Source form, including but
+        not limited to compiled object code, generated documentation,
+        and conversions to other media types.
+        
+        "Work" shall mean the work of authorship, whether in Source or
+        Object form, made available under the License, as indicated by a
+        copyright notice that is included in or attached to the work
+        (an example is provided in the Appendix below).
+        
+        "Derivative Works" shall mean any work, whether in Source or Object
+        form, that is based on (or derived from) the Work and for which the
+        editorial revisions, annotations, elaborations, or other modifications
+        represent, as a whole, an original work of authorship. For the purposes
+        of this License, Derivative Works shall not include works that remain
+        separable from, or merely link (or bind by name) to the interfaces of,
+        the Work and Derivative Works thereof.
+        
+        "Contribution" shall mean any work of authorship, including
+        the original version of the Work and any modifications or additions
+        to that Work or Derivative Works thereof, that is intentionally
+        submitted to Licensor for inclusion in the Work by the copyright owner
+        or by an individual or Legal Entity authorized to submit on behalf of
+        the copyright owner. For the purposes of this definition, "submitted"
+        means any form of electronic, verbal, or written communication sent
+        to the Licensor or its representatives, including but not limited to
+        communication on electronic mailing lists, source code control systems,
+        and issue tracking systems that are managed by, or on behalf of, the
+        Licensor for the purpose of discussing and improving the Work, but
+        excluding communication that is conspicuously marked or otherwise
+        designated in writing by the copyright owner as "Not a Contribution."
+        
+        "Contributor" shall mean Licensor and any individual or Legal Entity
+        on behalf of whom a Contribution has been received by Licensor and
+        subsequently incorporated within the Work.
+        
+        2. Grant of Copyright License. Subject to the terms and conditions of
+        this License, each Contributor hereby grants to You a perpetual,
+        worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+        copyright license to reproduce, prepare Derivative Works of,
+        publicly display, publicly perform, sublicense, and distribute the
+        Work and such Derivative Works in Source or Object form.
+        
+        3. Grant of Patent License. Subject to the terms and conditions of
+        this License, each Contributor hereby grants to You a perpetual,
+        worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+        (except as stated in this section) patent license to make, have made,
+        use, offer to sell, sell, import, and otherwise transfer the Work,
+        where such license applies only to those patent claims licensable
+        by such Contributor that are necessarily infringed by their
+        Contribution(s) alone or by combination of their Contribution(s)
+        with the Work to which such Contribution(s) was submitted. If You
+        institute patent litigation against any entity (including a
+        cross-claim or counterclaim in a lawsuit) alleging that the Work
+        or a Contribution incorporated within the Work constitutes direct
+        or contributory patent infringement, then any patent licenses
+        granted to You under this License for that Work shall terminate
+        as of the date such litigation is filed.
+        
+        4. Redistribution. You may reproduce and distribute copies of the
+        Work or Derivative Works thereof in any medium, with or without
+        modifications, and in Source or Object form, provided that You
+        meet the following conditions:
+        
+        (a) You must give any other recipients of the Work or
+        Derivative Works a copy of this License; and
+        
+        (b) You must cause any modified files to carry prominent notices
+        stating that You changed the files; and
+        
+        (c) You must retain, in the Source form of any Derivative Works
+        that You distribute, all copyright, patent, trademark, and
+        attribution notices from the Source form of the Work,
+        excluding those notices that do not pertain to any part of
+        the Derivative Works; and
+        
+        (d) If the Work includes a "NOTICE" text file as part of its
+        distribution, then any Derivative Works that You distribute must
+        include a readable copy of the attribution notices contained
+        within such NOTICE file, excluding those notices that do not
+        pertain to any part of the Derivative Works, in at least one
+        of the following places: within a NOTICE text file distributed
+        as part of the Derivative Works; within the Source form or
+        documentation, if provided along with the Derivative Works; or,
+        within a display generated by the Derivative Works, if and
+        wherever such third-party notices normally appear. The contents
+        of the NOTICE file are for informational purposes only and
+        do not modify the License. You may add Your own attribution
+        notices within Derivative Works that You distribute, alongside
+        or as an addendum to the NOTICE text from the Work, provided
+        that such additional attribution notices cannot be construed
+        as modifying the License.
+        
+        You may add Your own copyright statement to Your modifications and
+        may provide additional or different license terms and conditions
+        for use, reproduction, or distribution of Your modifications, or
+        for any such Derivative Works as a whole, provided Your use,
+        reproduction, and distribution of the Work otherwise complies with
+        the conditions stated in this License.
+        
+        5. Submission of Contributions. Unless You explicitly state otherwise,
+        any Contribution intentionally submitted for inclusion in the Work
+        by You to the Licensor shall be under the terms and conditions of
+        this License, without any additional terms or conditions.
+        
+        6. Trademarks. This License does not grant permission to use the trade
+        names, trademarks, service marks, or product names of the Licensor,
+        except as required for reasonable and customary use in describing the
+        origin of the Work and reproducing the content of the NOTICE file.
+        
+        7. Disclaimer of Warranty. Unless required by applicable law or
+        agreed to in writing, Licensor provides the Work (and each
+        Contributor provides its Contributions) on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+        implied, including, without limitation, any warranties or conditions
+        of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+        PARTICULAR PURPOSE. You are solely responsible for determining the
+        appropriateness of using or redistributing the Work and assume any
+        risks associated with Your exercise of permissions under this License.
+        
+        8. Limitation of Liability. In no event and under no legal theory,
+        whether in tort (including negligence), contract, or otherwise,
+        unless required by applicable law (such as deliberate and grossly
+        negligent acts) or agreed to in writing, shall any Contributor be
+        liable to You for damages, including any direct, indirect, special,
+        incidental, or consequential damages of any character arising as a
+        result of this License or out of the use or inability to use the
+        Work (including but not limited to damages for loss of goodwill,
+        work stoppage, computer failure or malfunction, or any and all
+        other commercial damages or losses), even if such Contributor
+        has been advised of the possibility of such damages.
+        
+        9. Accepting Warranty or Additional Liability. While redistributing
+        the Work or Derivative Works thereof, You may choose to offer,
+        and charge a fee for, acceptance of support, warranty, indemnity,
+        or other liability obligations and/or rights consistent with this
+        License. However, in accepting such obligations, You may act only
+        on Your own behalf and on Your sole responsibility, not on behalf
+        of any other Contributor, and only if You agree to indemnify,
+        defend, and hold each Contributor harmless for any liability
+        incurred by, or claims asserted against, such Contributor by reason
+        of your accepting any such warranty or additional liability.
+        
+        END OF TERMS AND CONDITIONS
+        
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: pydantic>=2.7.0
+Provides-Extra: nlp
+Requires-Dist: spacy>=3.7.0; extra == "nlp"
+Provides-Extra: tokens
+Requires-Dist: tiktoken>=0.8.0; extra == "tokens"
+Provides-Extra: dashboard
+Requires-Dist: streamlit>=1.44.0; extra == "dashboard"
+Requires-Dist: pandas>=2.2.0; extra == "dashboard"
+Provides-Extra: redis
+Requires-Dist: redis>=5.0.0; extra == "redis"
+Provides-Extra: observability
+Requires-Dist: prometheus-client>=0.20.0; extra == "observability"
+Provides-Extra: config
+Requires-Dist: PyYAML>=6.0.0; extra == "config"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: ruff>=0.7.0; extra == "dev"
+Requires-Dist: mypy>=1.11.0; extra == "dev"
+Requires-Dist: build>=1.2.0; extra == "dev"
+Requires-Dist: twine>=5.1.0; extra == "dev"
+Provides-Extra: all
+Requires-Dist: spacy>=3.7.0; extra == "all"
+Requires-Dist: tiktoken>=0.8.0; extra == "all"
+Requires-Dist: streamlit>=1.44.0; extra == "all"
+Requires-Dist: pandas>=2.2.0; extra == "all"
+Requires-Dist: redis>=5.0.0; extra == "all"
+Requires-Dist: prometheus-client>=0.20.0; extra == "all"
+Requires-Dist: PyYAML>=6.0.0; extra == "all"
+Requires-Dist: pytest>=8.0.0; extra == "all"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "all"
+Requires-Dist: ruff>=0.7.0; extra == "all"
+Requires-Dist: mypy>=1.11.0; extra == "all"
+Requires-Dist: build>=1.2.0; extra == "all"
+Requires-Dist: twine>=5.1.0; extra == "all"
+Dynamic: license-file
+
+# Guardian Agent
+
+Guardian Agent is a Python framework that wraps AI agents with production safety guardrails.
+It works with LangChain, LangGraph, CrewAI, or any custom callable agent.
+
+## Why this project exists
+
+Production agents need controls for safety, compliance, cost, and reliability.
+Guardian Agent adds these controls as a reusable layer, without forcing you to rebuild agent logic.
+
+Use it to:
+- block PII/secrets and unsafe outputs
+- detect prompt-injection attempts
+- control cost budgets and request rates
+- reduce hallucination risk
+- escalate uncertain answers to humans
+- audit every rule check and expose metrics
+
+## What it provides
+
+- Unified wrapper API: `invoke`, `ainvoke`, `invoke_with_report`, `ainvoke_with_report`
+- Rule pipeline with actions: `pass`, `warn`, `block`, `escalate`
+- Per-rule policy overrides via `rule_policies`
+- Rule-failure policy via `on_rule_error`
+- Escalation auth/authorization hooks for reviewer workflows
+- Shared state backends: in-memory + Redis
+- Config-driven setup from JSON/YAML
+- Optional Streamlit dashboard + Prometheus `/metrics`
+- Docker stack + CI pipeline
+
+## Built-in rules
+
+1. `NoPII`
+2. `CostBudget`
+3. `NoHallucination`
+4. `TopicGuard`
+5. `MaxTurns`
+6. `HumanEscalation`
+7. `OutputFilter`
+8. `ToolWhitelist`
+9. `InputSanitizer`
+10. `ToxicityFilter`
+11. `RateLimiter`
+12. `ResponseLength`
+
+## Fastest way to run
+
+```bash
+make venv
+source .venv/bin/activate
+make setup-all
+make run-basic
+```
+
+## Make targets (recommended)
+
+```bash
+make help
+```
+
+Common targets:
+- `make setup` / `make setup-all` / `make setup-dev`
+- `make run-basic`
+- `make run-config`
+- `make run-auth`
+- `make run-prom`
+- `make run-dashboard`
+- `make test`
+- `make ci-local`
+- `make docker-up` / `make docker-down`
+
+## Installation (manual)
+
+```bash
+pip install -e .
+```
+
+Extras:
+
+```bash
+pip install -e .[all]      # full stack
+pip install -e .[redis]    # redis backend
+pip install -e .[config]   # yaml config support
+pip install -e .[dashboard]
+```
+
+## Quick usage
+
+```python
+from guardian_agent import Guardian, rules
+
+class DemoAgent:
+    def invoke(self, text: str):
+        return {
+            "output": f"Processed: {text}",
+            "tool_calls": ["search"],
+            "confidence": 0.86,
+        }
+
+guardian = Guardian(
+    agent=DemoAgent(),
+    rules=[
+        rules.InputSanitizer(),
+        rules.NoPII(),
+        rules.CostBudget(max_usd=1.0),
+        rules.NoHallucination(sources=["trusted source text"]),
+        rules.TopicGuard(allowed=["coding", "data"], blocked=["politics"]),
+        rules.MaxTurns(limit=20),
+        rules.HumanEscalation(confidence_threshold=0.45),
+        rules.OutputFilter(block_patterns=[r"password", r"api[_-]?key"]),
+        rules.ToolWhitelist(allowed=["search", "calculator"]),
+        rules.ToxicityFilter(),
+        rules.RateLimiter(per_minute=60, per_hour=1000, metadata_key="user_id"),
+        rules.ResponseLength(min_chars=20, max_chars=3000),
+    ],
+    on_violation="warn",
+    on_rule_error="escalate",
+    rule_policies={"NoPII": "block"},
+)
+
+result, report = guardian.invoke_with_report("Analyze this dataset", metadata={"user_id": "u-123"})
+print(result)
+print(report.metrics)
+```
+
+## Config-driven setup (JSON/YAML)
+
+Config files included:
+- `config/guardian.rules.yaml`
+- `config/guardian.rules.json`
+
+```python
+from guardian_agent import build_guardian_from_config
+
+guardian = build_guardian_from_config(agent=my_agent, config="config/guardian.rules.yaml")
+```
+
+## Escalation auth hooks
+
+```python
+def authorizer(event, ctx, principal):
+    return "human_reviewer" in principal.get("roles", [])
+
+guardian = Guardian(
+    agent=my_agent,
+    rules=[rules.HumanEscalation(confidence_threshold=0.5)],
+    escalation_authorizer=authorizer,
+    on_unauthorized_escalation="block",
+)
+```
+
+## Provider cost adapters
+
+```python
+openai_adapter = rules.OpenAIUsageCostAdapter()
+anthropic_adapter = rules.AnthropicUsageCostAdapter()
+
+cost_rule = rules.CostBudget(max_usd=10.0, cost_adapter=openai_adapter)
+```
+
+## Shared state (multi-instance)
+
+```python
+from guardian_agent import RedisStateBackend
+
+state = RedisStateBackend.from_url("redis://localhost:6379/0", prefix="guardian-prod")
+```
+
+Use this `state` in `CostBudget` and `RateLimiter` rules.
+
+## Observability
+
+Dashboard:
+
+```bash
+make run-dashboard
+```
+
+Prometheus endpoint:
+
+```bash
+make run-prom
+# scrape: http://localhost:9464/metrics
+```
+
+## Docker stack
+
+```bash
+make docker-up
+```
+
+Services:
+- app metrics: `http://localhost:9464/metrics`
+- dashboard: `http://localhost:8501`
+- Prometheus UI: `http://localhost:9090`
+
+## CI
+
+Workflow: `.github/workflows/ci.yml`
+
+Local equivalent:
+
+```bash
+make ci-local
+```
+
+## Tests
+
+```bash
+make test
+```
+
+Current suite includes adversarial coverage for:
+- prompt-injection variants
+- noisy PII patterns
+- tool-call payload edge cases
+
+## License
+
+Apache-2.0

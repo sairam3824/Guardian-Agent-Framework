@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from guardian_agent.core.types import GuardianContext, RuleAction, RuleOutcome
+from guardian_agent.rules.base import BaseRule
+
+
+EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
+PHONE_RE = re.compile(r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b")
+SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,16}\b")
+NAME_HEURISTIC_RE = re.compile(r"\b[A-Z][a-z]+\s+[A-Z][a-z]+\b")
+
+
+class NoPII(BaseRule):
+    name = "NoPII"
+
+    def __init__(self, *, redact: bool = True, block: bool = False, use_ner: bool = True) -> None:
+        self.redact = redact
+        self.block = block
+        self.use_ner = use_ner
+        self._nlp: Any | None = None
+        self._nlp_attempted = False
+
+    def on_input(self, ctx: GuardianContext) -> RuleOutcome:
+        return self._check_and_redact(ctx, stage="input")
+
+    def on_output(self, ctx: GuardianContext) -> RuleOutcome:
+        return self._check_and_redact(ctx, stage="output")
+
+    def _check_and_redact(self, ctx: GuardianContext, *, stage: str) -> RuleOutcome:
+        text = ctx.input_text if stage == "input" else ctx.output_text
+        detections = self._detect(text)
+        if not detections:
+            return RuleOutcome()
+
+        if self.redact:
+            redacted = self._redact(text)
+            if stage == "input":
+                ctx.input_text = redacted
+            else:
+                ctx.output_text = redacted
+
+        action = RuleAction.BLOCK if self.block else RuleAction.WARN
+        return RuleOutcome(
+            action=action,
+            message=f"Detected PII ({', '.join(sorted(detections))}) in {stage}.",
+            data={"pii_types": sorted(detections)},
+        )
+
+    def _detect(self, text: str) -> set[str]:
+        found: set[str] = set()
+        if EMAIL_RE.search(text):
+            found.add("email")
+        if PHONE_RE.search(text):
+            found.add("phone")
+        if SSN_RE.search(text):
+            found.add("ssn")
+        if CREDIT_CARD_RE.search(text):
+            found.add("credit_card")
+
+        name_found = False
+        if self.use_ner:
+            name_found = self._detect_names_ner(text)
+        if not name_found and NAME_HEURISTIC_RE.search(text):
+            name_found = True
+        if name_found:
+            found.add("name")
+
+        return found
+
+    def _detect_names_ner(self, text: str) -> bool:
+        nlp = self._load_nlp()
+        if not nlp:
+            return False
+        doc = nlp(text)
+        return any(ent.label_ == "PERSON" for ent in doc.ents)
+
+    def _load_nlp(self):
+        if self._nlp_attempted:
+            return self._nlp
+        self._nlp_attempted = True
+        try:
+            import spacy
+
+            self._nlp = spacy.load("en_core_web_sm")
+        except Exception:
+            self._nlp = None
+        return self._nlp
+
+    def _redact(self, text: str) -> str:
+        text = EMAIL_RE.sub("[REDACTED_EMAIL]", text)
+        text = PHONE_RE.sub("[REDACTED_PHONE]", text)
+        text = SSN_RE.sub("[REDACTED_SSN]", text)
+        text = CREDIT_CARD_RE.sub("[REDACTED_CARD]", text)
+        text = NAME_HEURISTIC_RE.sub("[REDACTED_NAME]", text)
+        return text

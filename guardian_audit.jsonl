@@ -1,0 +1,96 @@
+{"timestamp": "2026-03-05T06:40:18.272617+00:00", "stage": "input", "rule_name": "NoPII", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655433+00:00", "stage": "input", "rule_name": "CostBudget", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655445+00:00", "stage": "input", "rule_name": "NoHallucination", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655453+00:00", "stage": "input", "rule_name": "TopicGuard", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655457+00:00", "stage": "input", "rule_name": "MaxTurns", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655459+00:00", "stage": "input", "rule_name": "HumanEscalation", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655462+00:00", "stage": "input", "rule_name": "OutputFilter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655465+00:00", "stage": "input", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655472+00:00", "stage": "input", "rule_name": "InputSanitizer", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655481+00:00", "stage": "input", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655494+00:00", "stage": "input", "rule_name": "RateLimiter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.655497+00:00", "stage": "input", "rule_name": "ResponseLength", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656636+00:00", "stage": "output", "rule_name": "NoPII", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656698+00:00", "stage": "output", "rule_name": "CostBudget", "action": "pass", "message": "", "data": {"total_cost_usd": 2.4e-05}}
+{"timestamp": "2026-03-05T06:40:23.656802+00:00", "stage": "output", "rule_name": "NoHallucination", "action": "warn", "message": "Potential hallucination: 1 unsupported claims.", "data": {"unsupported_claims": ["Data analysis summary for: Analyze this dataset"]}}
+{"timestamp": "2026-03-05T06:40:23.656806+00:00", "stage": "output", "rule_name": "TopicGuard", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656808+00:00", "stage": "output", "rule_name": "MaxTurns", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656814+00:00", "stage": "output", "rule_name": "HumanEscalation", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656818+00:00", "stage": "output", "rule_name": "OutputFilter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656821+00:00", "stage": "output", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656823+00:00", "stage": "output", "rule_name": "InputSanitizer", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656829+00:00", "stage": "output", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656831+00:00", "stage": "output", "rule_name": "RateLimiter", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-05T06:40:23.656834+00:00", "stage": "output", "rule_name": "ResponseLength", "action": "pass", "message": "", "data": {}}
+{"timestamp": "2026-03-06T05:19:28.639711+00:00", "stage": "input", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 17826.742374978494, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159593+00:00", "stage": "input", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 519.6892080130056, "data": {"total_cost_usd": 6e-06, "budget_utilization": 6e-06}}
+{"timestamp": "2026-03-06T05:19:29.159605+00:00", "stage": "input", "rule_name": "NoHallucination", "action": "pass", "message": "", "duration_ms": 0.0020840088836848736, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159612+00:00", "stage": "input", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.004084024112671614, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159616+00:00", "stage": "input", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.0015840050764381886, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159619+00:00", "stage": "input", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.000833999365568161, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159621+00:00", "stage": "input", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.000667001586407423, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159624+00:00", "stage": "input", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.0018329592421650887, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159632+00:00", "stage": "input", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.005749985575675964, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159639+00:00", "stage": "input", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.00562501372769475, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159659+00:00", "stage": "input", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.018207996618002653, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.159662+00:00", "stage": "input", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.0007500057108700275, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.160978+00:00", "stage": "output", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 0.014125020243227482, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161059+00:00", "stage": "output", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 0.07566699059680104, "data": {"total_cost_usd": 2.4e-05, "budget_utilization": 2.4e-05}}
+{"timestamp": "2026-03-06T05:19:29.161250+00:00", "stage": "output", "rule_name": "NoHallucination", "action": "warn", "message": "Potential hallucination: 1 unsupported claims.", "duration_ms": 0.1848330139182508, "data": {"unsupported_claims": ["Data analysis summary for: Analyze this dataset"]}}
+{"timestamp": "2026-03-06T05:19:29.161262+00:00", "stage": "output", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.0029589864425361156, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161267+00:00", "stage": "output", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.0015830155462026596, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161279+00:00", "stage": "output", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.008584000170230865, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161288+00:00", "stage": "output", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.006208021659404039, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161295+00:00", "stage": "output", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.003999972250312567, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161299+00:00", "stage": "output", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.0013750395737588406, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161312+00:00", "stage": "output", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.010750023648142815, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161316+00:00", "stage": "output", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.0014159595593810081, "data": {}}
+{"timestamp": "2026-03-06T05:19:29.161323+00:00", "stage": "output", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.0038750004023313522, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.070308+00:00", "stage": "input", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 454.93512495886534, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170842+00:00", "stage": "input", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 100.32516700448468, "data": {"total_cost_usd": 6e-06, "budget_utilization": 6e-06}}
+{"timestamp": "2026-03-06T05:20:06.170854+00:00", "stage": "input", "rule_name": "NoHallucination", "action": "pass", "message": "", "duration_ms": 0.0018750433810055256, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170864+00:00", "stage": "input", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.0067909713834524155, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170868+00:00", "stage": "input", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.001625041477382183, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170871+00:00", "stage": "input", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.0008750357665121555, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170873+00:00", "stage": "input", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.0007079797796905041, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170877+00:00", "stage": "input", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.0019589788280427456, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170884+00:00", "stage": "input", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.005417037755250931, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170892+00:00", "stage": "input", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.006417045369744301, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170912+00:00", "stage": "input", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.018040998838841915, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.170915+00:00", "stage": "input", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.000792031642049551, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172093+00:00", "stage": "output", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 0.012749980669468641, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172150+00:00", "stage": "output", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 0.053499999921768904, "data": {"total_cost_usd": 2.4e-05, "budget_utilization": 2.4e-05}}
+{"timestamp": "2026-03-06T05:20:06.172275+00:00", "stage": "output", "rule_name": "NoHallucination", "action": "warn", "message": "Potential hallucination: 1 unsupported claims.", "duration_ms": 0.12074998812749982, "data": {"unsupported_claims": ["Data analysis summary for: Analyze this dataset"]}}
+{"timestamp": "2026-03-06T05:20:06.172279+00:00", "stage": "output", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.0011249794624745846, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172282+00:00", "stage": "output", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.0008330098353326321, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172290+00:00", "stage": "output", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.006624963134527206, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172294+00:00", "stage": "output", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.0031659728847444057, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172298+00:00", "stage": "output", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.0022919848561286926, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172300+00:00", "stage": "output", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.000667001586407423, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172306+00:00", "stage": "output", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.005167035851627588, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172308+00:00", "stage": "output", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.000625033862888813, "data": {}}
+{"timestamp": "2026-03-06T05:20:06.172312+00:00", "stage": "output", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.002040993422269821, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.330902+00:00", "stage": "input", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 351.68470902135596, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427930+00:00", "stage": "input", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 96.8183750519529, "data": {"total_cost_usd": 6e-06, "budget_utilization": 6e-06}}
+{"timestamp": "2026-03-06T05:20:23.427941+00:00", "stage": "input", "rule_name": "NoHallucination", "action": "pass", "message": "", "duration_ms": 0.0019579892978072166, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427948+00:00", "stage": "input", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.003500026650726795, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427952+00:00", "stage": "input", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.001541979145258665, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427955+00:00", "stage": "input", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.0009580398909747601, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427957+00:00", "stage": "input", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.0006249756552278996, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427961+00:00", "stage": "input", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.0019170111045241356, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427968+00:00", "stage": "input", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.005165988113731146, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427975+00:00", "stage": "input", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.005749985575675964, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427995+00:00", "stage": "input", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.01758296275511384, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.427998+00:00", "stage": "input", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.0007500057108700275, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429395+00:00", "stage": "output", "rule_name": "NoPII", "action": "pass", "message": "", "duration_ms": 0.012082979083061218, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429453+00:00", "stage": "output", "rule_name": "CostBudget", "action": "pass", "message": "", "duration_ms": 0.05425000563263893, "data": {"total_cost_usd": 2.4e-05, "budget_utilization": 2.4e-05}}
+{"timestamp": "2026-03-06T05:20:23.429576+00:00", "stage": "output", "rule_name": "NoHallucination", "action": "warn", "message": "Potential hallucination: 1 unsupported claims.", "duration_ms": 0.11874997289851308, "data": {"unsupported_claims": ["Data analysis summary for: Analyze this dataset"]}}
+{"timestamp": "2026-03-06T05:20:23.429581+00:00", "stage": "output", "rule_name": "TopicGuard", "action": "pass", "message": "", "duration_ms": 0.001249951310455799, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429584+00:00", "stage": "output", "rule_name": "MaxTurns", "action": "pass", "message": "", "duration_ms": 0.0007919734343886375, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429589+00:00", "stage": "output", "rule_name": "HumanEscalation", "action": "pass", "message": "", "duration_ms": 0.003958004526793957, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429593+00:00", "stage": "output", "rule_name": "OutputFilter", "action": "pass", "message": "", "duration_ms": 0.0029999646358191967, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429597+00:00", "stage": "output", "rule_name": "ToolWhitelist", "action": "pass", "message": "", "duration_ms": 0.002249958924949169, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429599+00:00", "stage": "output", "rule_name": "InputSanitizer", "action": "pass", "message": "", "duration_ms": 0.0006659538485109806, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429605+00:00", "stage": "output", "rule_name": "ToxicityFilter", "action": "pass", "message": "", "duration_ms": 0.004832982085645199, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429607+00:00", "stage": "output", "rule_name": "RateLimiter", "action": "pass", "message": "", "duration_ms": 0.000667001586407423, "data": {}}
+{"timestamp": "2026-03-06T05:20:23.429610+00:00", "stage": "output", "rule_name": "ResponseLength", "action": "pass", "message": "", "duration_ms": 0.0019999570213258266, "data": {}}

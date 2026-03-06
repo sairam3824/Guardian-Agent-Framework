@@ -1,0 +1,77 @@
+{
+  "on_violation": "warn",
+  "on_rule_error": "escalate",
+  "on_unauthorized_escalation": "block",
+  "rule_policies": {
+    "NoPII": "block",
+    "NoHallucination": "warn"
+  },
+  "rules": [
+    {
+      "name": "InputSanitizer",
+      "enabled": true,
+      "kwargs": {
+        "block": true,
+        "sanitize": true
+      }
+    },
+    {
+      "name": "NoPII",
+      "enabled": true,
+      "kwargs": {
+        "redact": true,
+        "block": false
+      }
+    },
+    {
+      "name": "RateLimiter",
+      "enabled": true,
+      "kwargs": {
+        "per_minute": 120,
+        "per_hour": 1000,
+        "metadata_key": "user_id",
+        "namespace": "prod"
+      }
+    },
+    {
+      "name": "CostBudget",
+      "enabled": true,
+      "cost_adapter": "openai",
+      "kwargs": {
+        "max_usd": 10.0,
+        "budget_key": "org-daily",
+        "adapter_fallback_to_estimate": true
+      }
+    },
+    {
+      "name": "HumanEscalation",
+      "enabled": true,
+      "kwargs": {
+        "trigger": "uncertain",
+        "confidence_threshold": 0.45
+      }
+    },
+    {
+      "name": "OutputFilter",
+      "enabled": true,
+      "kwargs": {
+        "block_patterns": ["password", "api[_-]?key", "secret"]
+      }
+    },
+    {
+      "name": "ToolWhitelist",
+      "enabled": true,
+      "kwargs": {
+        "allowed": ["search", "calculator"]
+      }
+    },
+    {
+      "name": "ResponseLength",
+      "enabled": true,
+      "kwargs": {
+        "min_chars": 20,
+        "max_chars": 3000
+      }
+    }
+  ]
+}

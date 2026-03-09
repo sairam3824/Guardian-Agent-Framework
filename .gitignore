@@ -159,3 +159,6 @@ guardian_audit.jsonl
 **pycache**/
 *.pyc
 .pytest_cache/
+**pycache**/
+*.pyc
+.pytest_cache/

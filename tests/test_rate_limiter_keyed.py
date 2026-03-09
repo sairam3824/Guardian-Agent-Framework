@@ -1,6 +1,6 @@
 from guardian_agent import Guardian, rules
-from guardian_agent.core.state import InMemoryStateBackend
 from guardian_agent.core.exceptions import GuardianViolationError
+from guardian_agent.core.state import InMemoryStateBackend
 
 
 class EchoAgent:

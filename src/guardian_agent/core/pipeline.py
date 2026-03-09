@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import inspect
 import time
-from typing import Callable
+from collections.abc import Callable
 
 from guardian_agent.core.types import GuardianContext, RuleAction, RuleEvent, RuleOutcome
 from guardian_agent.rules.base import BaseRule
-
 
 Callback = Callable[[RuleEvent], None]
 

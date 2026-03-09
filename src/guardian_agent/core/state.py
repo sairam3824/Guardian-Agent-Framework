@@ -6,6 +6,7 @@ import uuid
 from abc import ABC, abstractmethod
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 
 class BaseStateBackend(ABC):
@@ -78,12 +79,12 @@ class InMemoryStateBackend(BaseStateBackend):
 class RedisStateBackend(BaseStateBackend):
     """Redis-backed state backend for multi-instance deployments."""
 
-    def __init__(self, client: object, *, prefix: str = "guardian") -> None:
+    def __init__(self, client: Any, *, prefix: str = "guardian") -> None:
         self.client = client
         self.prefix = prefix
 
     @classmethod
-    def from_url(cls, url: str, *, prefix: str = "guardian") -> "RedisStateBackend":
+    def from_url(cls, url: str, *, prefix: str = "guardian") -> RedisStateBackend:
         try:
             import redis
         except Exception as exc:  # pragma: no cover
@@ -104,6 +105,8 @@ class RedisStateBackend(BaseStateBackend):
 
     def get_float(self, key: str) -> float:
         value = self.client.get(self._key(f"float:{key}"))
+        if isinstance(value, bytes):
+            value = value.decode("utf-8")
         return float(value) if value is not None else 0.0
 
     def set_float(self, key: str, value: float) -> None:

@@ -17,7 +17,7 @@ class HumanEscalation(BaseRule):
         text = ctx.output_text.lower()
         confidence = ctx.metadata.get("confidence")
 
-        if isinstance(confidence, (int, float)) and float(confidence) < self.confidence_threshold:
+        if isinstance(confidence, int | float) and float(confidence) < self.confidence_threshold:
             return RuleOutcome(
                 action=RuleAction.ESCALATE,
                 message=f"Low confidence ({float(confidence):.2f}); requires human review.",

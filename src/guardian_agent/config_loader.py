@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from guardian_agent.core.guardian import Guardian
-from guardian_agent.rules.cost import CostBudget
 from guardian_agent.rules.base import BaseRule
+from guardian_agent.rules.cost import CostBudget
 from guardian_agent.rules.cost_adapters import AnthropicUsageCostAdapter, OpenAIUsageCostAdapter
 from guardian_agent.rules.escalation import HumanEscalation
 from guardian_agent.rules.hallucination import NoHallucination
@@ -19,7 +19,6 @@ from guardian_agent.rules.response_length import ResponseLength
 from guardian_agent.rules.tool_whitelist import ToolWhitelist
 from guardian_agent.rules.topic import TopicGuard
 from guardian_agent.rules.toxicity import ToxicityFilter
-
 
 _RULE_REGISTRY: dict[str, type[BaseRule]] = {
     "NoPII": NoPII,
@@ -51,7 +50,7 @@ def load_guardian_config(path: str | Path) -> dict[str, Any]:
         data = json.loads(text)
     elif suffix in {".yaml", ".yml"}:
         try:
-            import yaml
+            import yaml  # type: ignore
         except Exception as exc:  # pragma: no cover
             raise RuntimeError("PyYAML is required for YAML config files.") from exc
         data = yaml.safe_load(text)
@@ -105,7 +104,7 @@ def build_guardian_from_config(
     config: dict[str, Any] | str | Path,
     **guardian_overrides: Any,
 ) -> Guardian:
-    cfg = load_guardian_config(config) if isinstance(config, (str, Path)) else config
+    cfg = load_guardian_config(config) if isinstance(config, str | Path) else config
     if not isinstance(cfg, dict):
         raise ValueError("config must be a dict or a path")
 

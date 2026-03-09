@@ -9,8 +9,8 @@ from guardian_agent.rules.pii import NoPII
 from guardian_agent.rules.rate_limiter import RateLimiter
 from guardian_agent.rules.response_length import ResponseLength
 from guardian_agent.rules.tool_whitelist import ToolWhitelist
-from guardian_agent.rules.toxicity import ToxicityFilter
 from guardian_agent.rules.topic import TopicGuard
+from guardian_agent.rules.toxicity import ToxicityFilter
 
 __all__ = [
     "NoPII",

@@ -1,14 +1,21 @@
 from __future__ import annotations
 
 import inspect
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any, Literal
 
 from guardian_agent.core.audit import AuditLog
 from guardian_agent.core.config import GuardianConfig
 from guardian_agent.core.exceptions import GuardianEscalationError, GuardianViolationError
 from guardian_agent.core.metrics import Metrics
 from guardian_agent.core.pipeline import Pipeline
-from guardian_agent.core.types import GuardianContext, GuardianReport, RuleAction, RuleEvent, RuleOutcome
+from guardian_agent.core.types import (
+    GuardianContext,
+    GuardianReport,
+    RuleAction,
+    RuleEvent,
+    RuleOutcome,
+)
 from guardian_agent.rules.base import BaseRule
 
 
@@ -20,9 +27,9 @@ class Guardian:
         *,
         agent: Any,
         rules: list[BaseRule] | None = None,
-        on_violation: str = "warn",
-        on_rule_error: str = "escalate",
-        on_unauthorized_escalation: str = "block",
+        on_violation: Literal["warn", "block", "escalate"] = "warn",
+        on_rule_error: Literal["warn", "block", "escalate"] = "escalate",
+        on_unauthorized_escalation: Literal["warn", "block", "escalate"] = "block",
         rule_policies: dict[str, str] | None = None,
         on_violation_callback: Callable[[RuleEvent], None] | None = None,
         on_escalation: Callable[[RuleEvent], None] | None = None,
@@ -214,25 +221,38 @@ class Guardian:
         return names
 
     def _enrich_metadata_from_result(self, ctx: GuardianContext, result: Any) -> None:
-        if not isinstance(result, dict):
+        data = {}
+        if isinstance(result, dict):
+            data = result
+        elif hasattr(result, "model_dump") and callable(result.model_dump):
+            data = result.model_dump()
+        elif hasattr(result, "dict") and callable(result.dict):
+            data = result.dict()
+        elif hasattr(result, "response_metadata") and isinstance(result.response_metadata, dict):
+            # Known field in LangChain AIMessage
+            data = {"response_metadata": result.response_metadata}
+        
+        if not data:
             return
-        if "tool_calls" in result and isinstance(result["tool_calls"], list):
-            ctx.metadata["tool_calls"] = self._extract_tool_names(result["tool_calls"])
-        if "confidence" in result:
-            ctx.metadata["confidence"] = result["confidence"]
-        if "sources" in result and isinstance(result["sources"], list):
-            ctx.sources = [str(s) for s in result["sources"]]
 
-        if isinstance(result.get("usage"), dict):
-            ctx.metadata["usage"] = result["usage"]
-        if isinstance(result.get("usage_metadata"), dict):
-            ctx.metadata["usage"] = result["usage_metadata"]
-        if isinstance(result.get("model"), str):
-            ctx.metadata["model"] = result["model"]
-        if isinstance(result.get("provider"), str):
-            ctx.metadata["provider"] = result["provider"]
+        if "tool_calls" in data and isinstance(data["tool_calls"], list):
+            ctx.metadata["tool_calls"] = self._extract_tool_names(data["tool_calls"])
+        if "confidence" in data:
+            ctx.metadata["confidence"] = data["confidence"]
+        if "sources" in data and isinstance(data["sources"], list):
+            ctx.sources = [str(s) for s in data["sources"]]
 
-        response_metadata = result.get("response_metadata")
+        if isinstance(data.get("usage"), dict):
+            ctx.metadata["usage"] = data["usage"]
+        elif isinstance(data.get("usage_metadata"), dict):
+            ctx.metadata["usage"] = data["usage_metadata"]
+        
+        if isinstance(data.get("model"), str):
+            ctx.metadata["model"] = data["model"]
+        if isinstance(data.get("provider"), str):
+            ctx.metadata["provider"] = data["provider"]
+
+        response_metadata = data.get("response_metadata")
         if isinstance(response_metadata, dict):
             token_usage = response_metadata.get("token_usage")
             if isinstance(token_usage, dict) and "usage" not in ctx.metadata:
@@ -256,8 +276,8 @@ class Guardian:
                 return principal if isinstance(principal, dict) else {}
             except Exception:
                 return {}
-        principal = ctx.metadata.get("auth")
-        return principal if isinstance(principal, dict) else {}
+        auth = ctx.metadata.get("auth")
+        return auth if isinstance(auth, dict) else {}
 
     def _unauthorized_escalation_event(self, event: RuleEvent, ctx: GuardianContext) -> RuleEvent | None:
         if self.escalation_authorizer is None:

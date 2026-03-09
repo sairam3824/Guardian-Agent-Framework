@@ -2,8 +2,8 @@ import pytest
 
 from guardian_agent import Guardian, rules
 from guardian_agent.core.exceptions import GuardianEscalationError, GuardianViolationError
+from guardian_agent.core.types import GuardianContext, RuleAction, RuleOutcome
 from guardian_agent.rules.base import BaseRule
-from guardian_agent.core.types import GuardianContext, RuleOutcome, RuleAction
 
 
 class EchoAgent:

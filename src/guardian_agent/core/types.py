@@ -38,7 +38,7 @@ class RuleEvent:
         rule_name: str,
         outcome: RuleOutcome,
         duration_ms: float = 0.0,
-    ) -> "RuleEvent":
+    ) -> RuleEvent:
         return cls(
             timestamp=datetime.now(timezone.utc),
             stage=stage,
